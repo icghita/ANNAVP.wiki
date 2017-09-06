@@ -46,8 +46,8 @@ Afterwards, click "Create ANN" on the "Commands and Outputs" panel.
 
 ![](https://github.com/icghita/images/blob/master/create_SOM.PNG)
 
-The newly created network can be seen in the table.
-
+New windows will open with relevant information: one with a diagram of the neurons and their clusters' sizes (how many entries are associated with each) and one with a table with each column containing the virus strains associated with a neuron, the neuron's index being the header of the column, sorted by cluster size. The newly created network has been saved in the mat file can be seen in the table. The table contains the network type, its input size (the length of the virus proteins it was trained on), its performance (mean squared error, a lower value means better performance), its codification, the antibody used to train it, its classes values (if available) and the I50 limits (the minimum and maximum values of the I50 values used to train the network).
+ 
 ![](https://github.com/icghita/images/blob/master/network_details.PNG)
 
 ### b) "Feedforward Neural Network Parameters" panel / Creating a Feedforward Neural Network
@@ -57,5 +57,18 @@ The "No of ANN iterations" field accepts an integer which specifies how many tim
 - codification A (Numerical) - the total number of neurons in the hidden layer; a higher number usually means better network performance;
 - codification B (properties) - the number of neurons in the hidden layer of each property; since there are six properties, the total number of hidden neurons will be the input value times six.
 The "I50 Classes" subpanel allows for the conversion of the I50 values in the excel file into three custom classes which will then be fed into the network: the first class will be made from the values less than the value introduced in the first field and be noted by "0", the second class will be made from the values between the first and second values and be noted by "0.5" and the last will be made from the rest and be noted by "1".
+After creating the network , new windows will be opened containing plots with the regression analysis of the virus and antibody data.
 
 ![](https://github.com/icghita/images/blob/master/feedforward_parameters.PNG)
+
+### c) "Commands and Output" panel / Analysis tools
+
+The last panel contains tools to be used on already trained networks in the mat file. The "Sensitivity Analysis" button can be used on feedforward networks to analyse the impact of each input neuron on the performance. It will set the first input neuron to 0 (if the networks uses codification A) or each of the six properties of the neuron to 0 (for codification B) and use the data in the fasta and excel files for the other inputs. The new performance gets substracted from the original performance and the difference is plotted for this neuron. The process is repeated for each of the network's inputs.
+"View ANN" shows the relevant information for the selected network: the structure of the network and the reggression plot for its original data for feedforward networks and the structure, cluster diagram and cluster contents table for self organizing maps.
+"Use ANN" uses the selected network with the selected virus strain as input and shows the output in the subpanel underneath. The length of the input virus strain protein must be the same as the input size of the network (which is the length of the protein data that was used to train it originally). The outputs will be: 
+- on the left - the raw output value for feedforward networks; the neuron index for self organizing maps;
+- on the right - only for feedforward networks: the renormalized value for networks without classes (the input data is normalized when fed to the network and so is the output), the class for networks with classes.
+
+![](https://github.com/icghita/images/blob/master/sensitivity_analysis.PNG)
+
+![](https://github.com/icghita/images/blob/master/output_values.PNG)

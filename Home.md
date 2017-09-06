@@ -40,5 +40,22 @@ At the top of this panel there is the "Viruses" subpanel in which data regarding
 
 At the bottom of the panel are the parameters relating to the neural network. The field "ANN Storage Filepath" is the path to the .mat file to store the neural networks. The field "Network Type" selects between "Feedforward Neural Network" and "Self Organizing Map". "Protein Codification" selects between codification "A (Numerical)", which will turn the letter based representation of the proteins in the fasta file to integer representation and feed that to the neural network, and codification "B (Properties)", which will turn each aminoacid letter in the fasta into 6 numbers, representing the properties Volume, Bulkiness, Flexibility, Polarity, Aromacity, Charge, used in "Medicinal Protein Engineering" by Yury E. Khudyakov, Chapter 2, https://www.crcpress.com/Medicinal-Protein-Engineering/Khudyakov/p/book/9780849373688. This will create a much more complicated neural network than codification A, and will take more time to train. On the bottom left there is a list of numbers, each number being the index of a neural network in the .mat file. Selecting a number will display its details in the table to the right.
 
+![](https://github.com/icghita/images/blob/master/neural_network_param.PNG)
 
+Afterwards, click "Create ANN" on the "Commands and Outputs" panel.
 
+![](https://github.com/icghita/images/blob/master/create_SOM.PNG)
+
+The newly created network can be seen in the table.
+
+![](https://github.com/icghita/images/blob/master/network_details.PNG)
+
+### b) "Feedforward Neural Network Parameters" panel / Creating a Feedforward Neural Network
+
+After filling the parameters in the first panel, the second panel must be also filled to create a feedforward network. The top subpanel "Antibodies" is similar to "Viruses"; the filepath field receives the path of the excel file containing the antibody neutralization data and the values of each antibody can be viewed by selecting its name and the "Details" button. Only the selected antibody values from the list will be fed into the network as the target. 
+The "No of ANN iterations" field accepts an integer which specifies how many times the neural network should be trained. Out of all the training attempts, the one with the best performance (which is the minimum mean square error) shall be saved in the storage file. The "No of hidden neurons" field represents for: 
+- codification A (Numerical) - the total number of neurons in the hidden layer; a higher number usually means better network performance;
+- codification B (properties) - the number of neurons in the hidden layer of each property; since there are six properties, the total number of hidden neurons will be the input value times six.
+The "I50 Classes" subpanel allows for the conversion of the I50 values in the excel file into three custom classes which will then be fed into the network: the first class will be made from the values less than the value introduced in the first field and be noted by "0", the second class will be made from the values between the first and second values and be noted by "0.5" and the last will be made from the rest and be noted by "1".
+
+![](https://github.com/icghita/images/blob/master/feedforward_parameters.PNG)

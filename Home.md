@@ -90,11 +90,13 @@ After creating the network , new windows will be opened containing plots with th
 
 ### c) "Commands and Output" panel / Analysis tools
 
-The last panel contains tools to be used on already trained networks in the mat file. The "Sensitivity Analysis" button can be used on feedforward networks to analyse the impact of each input neuron on the performance. It will set the first input neuron to 0 (if the networks uses codification A) or each of the six properties of the neuron to 0 (for codification B) and use the data in the fasta and excel files for the other inputs. The new performance gets substracted from the original performance and the difference is plotted for this neuron. The process is repeated for each of the network's inputs.
-"View ANN" shows the relevant information for the selected network: the structure of the network and the reggression plot for its original data for feedforward networks and the structure, cluster diagram and cluster contents table for self organizing maps.
-"Use ANN" uses the selected network with the selected virus strain as input and shows the output in the subpanel underneath. The length of the input virus strain protein must be the same as the input size of the network (which is the length of the protein data that was used to train it originally). The outputs will be: 
+The last panel contains tools to be used on already trained networks in the mat file. "View ANN" shows the structure of the network. "Use ANN" uses the selected network with the selected virus strain as input (from the "Viruses" subpanel in "General Parameters" panel) and shows the output in the "Output" subpanel underneath. The length of the input virus strain protein must be the same as the input size of the network (which is the length of the protein data that was used to train it originally). The outputs will be: 
 - on the left - the raw output value for feedforward networks; the neuron index for self organizing maps;
 - on the right - only for feedforward networks: the renormalized value for networks without classes (the input data is normalized when fed to the network and so is the output), the class for networks with classes.
+
+For feedforward networks the following commands can be also used: "Regression Plot"
+and the reggression plot for its original data for feedforward networks and the structure, cluster diagram and cluster contents table for self organizing maps.
+"Sensitivity Analysis" button can be used on feedforward networks to analyse the impact of each input neuron on the performance. It will set the first input neuron to 0 (if the networks uses codification A) or each of the six properties of the neuron to 0 (for codification B) and use the data in the fasta and excel files for the other inputs. The new performance gets substracted from the original performance and the difference is plotted for this neuron. The process is repeated for each of the network's inputs.
 
 ![](https://github.com/icghita/images/blob/master/sensitivity_analysis.PNG)
 

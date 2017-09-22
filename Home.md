@@ -37,7 +37,7 @@ The UI has four sections: a "General Parameters" panel, which contains the requi
 
 First, go in the General Parameters panel. At the top of this panel there is the "Viruses" subpanel in which data regarding to the virus strains input data goes. The first field is the file path of the fasta file containing the viruses and a browse button to search the file using explorer. After choosing a file, the list underneath will be populated with the virus strains' names. The second field is a filter for the virus list, which will filter the names containing the search string. After selecting an entry from the list, the "Details" button can be used to open a new window showing the protein sequence of the protein in single letter format, its length and the indexes of its glycosylation sites if the "Show Glycosylation Sites" checkbox is selected. The filtering is only for searching certain viruses to view them, the software will use the whole data in the fasta file.
 
-![](https://github.com/icghita/images/blob/master/first_panel_viruses.PNG)
+![](https://github.com/icghita/images/blob/master/panel_viruses.PNG)
 ![](https://github.com/icghita/images/blob/master/virus_details.PNG)
 
 At the bottom of the panel are the parameters relating to the neural network. The field "ANN Storage Filepath" is the path to the .mat file to store the neural networks. The field "Network Type" selects between "Feedforward Neural Network" and "Self Organizing Map". "Protein Codification" selects between codifications:
@@ -56,13 +56,12 @@ Next, go to to the Self Organizing Map Parameters panel. "Map Topology" chooses 
 - boxdist https://www.mathworks.com/help/nnet/ref/boxdist.html?s_tid=doc_ta
 - mandist https://www.mathworks.com/help/nnet/ref/mandist.html
 - dist (Euclidean Distance) https://www.mathworks.com/help/nnet/ref/dist.html
+
 "Map Width" and "Map Height" are the width and height of the map counted in adjacent neurons. "No. of training steps" is the number of times the training algorithm is run (100 is a good starting value). "Initial neighborhood size" is the initial number of neighboring neurons each neuron has. This neighborhood means that when the weight of a neuron is changed, so are the weights of its neighbors. As the algorithm progresses, the neighborhood size shrinks.
 
 ![](https://github.com/icghita/images/blob/master/som_param.PNG)
 
 Afterwards, click "Create ANN" in the "Commands and Outputs" panel.
-
-![](https://github.com/icghita/images/blob/master/create_SOM.PNG)
 
 New windows will open with relevant information: one with a diagram of the neurons and their clusters' sizes (how many entries are associated with each) and one with a table with each column containing the virus strains associated with a neuron, the neuron's index being the header of the column, sorted by cluster size. The newly created network has been saved in the mat file can be seen in the table. The table contains the network type, its input size (the length of the virus proteins it was trained on), its performance - only for feedforward networks (mean squared error, a lower value means better performance), its codification, the antibody used to train it, its classes values (if available) and the I50 limits (the minimum and maximum values of the I50 values used to train the network), the last 3 are only for feedforward networks.
  

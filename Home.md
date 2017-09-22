@@ -33,9 +33,9 @@ The UI has four sections: a "General Parameters" panel, which contains the requi
 
 ## 5. How to use this software
 
-### a) "General Parameters" panel / Creating a Self Organizing Map
+### a) General Parameters & Self Organizing Maps Parameters panels / Creating a Self Organizing Map
 
-At the top of this panel there is the "Viruses" subpanel in which data regarding to the virus strains input data goes. The first field is the file path of the fasta file containing the viruses and a browse button to search the file using explorer. After choosing a file, the list underneath will be populated with the virus strains' names. The second field is a filter for the virus list, which will filter the names containing the search string. After selecting an entry from the list, the "Details" button can be used to open a new window showing the protein sequence of the protein in single letter format, its length and the indexes of its glycosylation sites if the "Show Glycosylation Sites" checkbox is selected. The filtering is only for searching certain viruses to view them, the software will use the whole data in the fasta file.
+First, go in the General Parameters panel. At the top of this panel there is the "Viruses" subpanel in which data regarding to the virus strains input data goes. The first field is the file path of the fasta file containing the viruses and a browse button to search the file using explorer. After choosing a file, the list underneath will be populated with the virus strains' names. The second field is a filter for the virus list, which will filter the names containing the search string. After selecting an entry from the list, the "Details" button can be used to open a new window showing the protein sequence of the protein in single letter format, its length and the indexes of its glycosylation sites if the "Show Glycosylation Sites" checkbox is selected. The filtering is only for searching certain viruses to view them, the software will use the whole data in the fasta file.
 
 ![](https://github.com/icghita/images/blob/master/first_panel_viruses.PNG)
 ![](https://github.com/icghita/images/blob/master/virus_details.PNG)
@@ -51,11 +51,20 @@ On the bottom left there is a list of numbers, each number being the index of a 
 
 ![](https://github.com/icghita/images/blob/master/neural_network_param.PNG)
 
-Afterwards, click "Create ANN" on the "Commands and Outputs" panel.
+Next, go to to the Self Organizing Map Parameters panel. "Map Topology" chooses the way the neurons of the map are arranged: hexagonal, rectangular or random. "Neuron distance fcn." is the function used to calculate the distance between neurons; values it can take and references with details: 
+a) linkdist https://www.mathworks.com/help/nnet/ref/linkdist.html
+b) boxdist https://www.mathworks.com/help/nnet/ref/boxdist.html?s_tid=doc_ta
+c) mandist https://www.mathworks.com/help/nnet/ref/mandist.html
+d) dist (Euclidean Distance) https://www.mathworks.com/help/nnet/ref/dist.html
+"Map Width" and "Map Height" are the width and height of the map counted in adjacent neurons. "No. of training steps" is the number of times the training algorithm is run (100 is a good starting value). "Initial neighborhood size" is the initial number of neighboring neurons each neuron has. This neighborhood means that when the weight of a neuron is changed, so are the weights of its neighbors. As the algorithm progresses, the neighborhood size shrinks.
+
+![](https://github.com/icghita/images/blob/master/som_param.PNG)
+
+Afterwards, click "Create ANN" in the "Commands and Outputs" panel.
 
 ![](https://github.com/icghita/images/blob/master/create_SOM.PNG)
 
-New windows will open with relevant information: one with a diagram of the neurons and their clusters' sizes (how many entries are associated with each) and one with a table with each column containing the virus strains associated with a neuron, the neuron's index being the header of the column, sorted by cluster size. The newly created network has been saved in the mat file can be seen in the table. The table contains the network type, its input size (the length of the virus proteins it was trained on), its performance (mean squared error, a lower value means better performance), its codification, the antibody used to train it, its classes values (if available) and the I50 limits (the minimum and maximum values of the I50 values used to train the network).
+New windows will open with relevant information: one with a diagram of the neurons and their clusters' sizes (how many entries are associated with each) and one with a table with each column containing the virus strains associated with a neuron, the neuron's index being the header of the column, sorted by cluster size. The newly created network has been saved in the mat file can be seen in the table. The table contains the network type, its input size (the length of the virus proteins it was trained on), its performance - only for feedforward networks (mean squared error, a lower value means better performance), its codification, the antibody used to train it, its classes values (if available) and the I50 limits (the minimum and maximum values of the I50 values used to train the network), the last 3 are only for feedforward networks.
  
 ![](https://github.com/icghita/images/blob/master/network_details.PNG)
 
@@ -64,7 +73,9 @@ New windows will open with relevant information: one with a diagram of the neuro
 After filling the parameters in the first panel, the second panel must be also filled to create a feedforward network. The top subpanel "Antibodies" is similar to "Viruses"; the filepath field receives the path of the excel file containing the antibody neutralization data and the values of each antibody can be viewed by selecting its name and the "Details" button. Only the selected antibody values from the list will be fed into the network as the target. 
 The "No of ANN iterations" field accepts an integer which specifies how many times the neural network should be trained. Out of all the training attempts, the one with the best performance (which is the minimum mean square error) shall be saved in the storage file. The "No of hidden neurons" field represents for: 
 - codification A (Numerical) - the total number of neurons in the hidden layer; a higher number usually means better network performance;
-- codification B (properties) - the number of neurons in the hidden layer of each property; since there are six properties, the total number of hidden neurons will be the input value times six.
+- the other codifications - the number of neurons in the hidden layer of each input layer; the total number of hidden neurons will be the input value times the multiplier before, which is determined by the selected codification.
+The "Training function" chooses the function used to update the weights of the network. For details see https://www.mathworks.com/help/nnet/ug/train-and-apply-multilayer-neural-networks.html
+
 The "I50 Classes" subpanel allows for the conversion of the I50 values in the excel file into three custom classes which will then be fed into the network: the first class will be made from the values less than the value introduced in the first field and be noted by "0", the second class will be made from the values between the first and second values and be noted by "0.5" and the last will be made from the rest and be noted by "1".
 After creating the network , new windows will be opened containing plots with the regression analysis of the virus and antibody data.
 

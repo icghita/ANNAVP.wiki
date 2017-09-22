@@ -64,21 +64,29 @@ Next, go to to the Self Organizing Map Parameters panel. "Map Topology" chooses 
 Afterwards, click "Create ANN" in the "Commands and Outputs" panel.
 
 New windows will open with relevant information: one with a diagram of the neurons and their clusters' sizes (how many entries are associated with each) and one with a table with each column containing the virus strains associated with a neuron, the neuron's index being the header of the column, sorted by cluster size. The newly created network has been saved in the mat file can be seen in the table. The table contains the network type, its input size (the length of the virus proteins it was trained on), its performance - only for feedforward networks (mean squared error, a lower value means better performance), its codification, the antibody used to train it, its classes values (if available) and the I50 limits (the minimum and maximum values of the I50 values used to train the network), the last 3 are only for feedforward networks.
- 
+
+![](https://github.com/icghita/images/blob/master/som_network_menu.PNG)
 ![](https://github.com/icghita/images/blob/master/table_details.PNG)
 
 ### b) "Feedforward Neural Network Parameters" panel / Creating a Feedforward Neural Network
 
-After filling the parameters in the first panel, the second panel must be also filled to create a feedforward network. The top subpanel "Antibodies" is similar to "Viruses"; the filepath field receives the path of the excel file containing the antibody neutralization data and the values of each antibody can be viewed by selecting its name and the "Details" button. Only the selected antibody values from the list will be fed into the network as the target. 
+After filling the parameters in the first panel, the second panel must be also filled to create a feedforward network. The top subpanel "Antibodies" is similar to "Viruses"; the filepath field receives the path of the excel file containing the antibody neutralization data and the values of each antibody can be viewed by selecting its name and the "Details" button. "Coverage Plot" will show the cumulative frequencies for all the antibodies on a semilogarithmic scale. Only the selected antibody from the list will be fed into the network as the target.
+
+![](https://github.com/icghita/images/blob/master/antibody_details.PNG)
+![](https://github.com/icghita/images/blob/master/cumulative_frequencies.PNG)
+
 The "No of ANN iterations" field accepts an integer which specifies how many times the neural network should be trained. Out of all the training attempts, the one with the best performance (which is the minimum mean square error) shall be saved in the storage file. The "No of hidden neurons" field represents for: 
 - codification A (Numerical) - the total number of neurons in the hidden layer; a higher number usually means better network performance;
 - the other codifications - the number of neurons in the hidden layer of each input layer; the total number of hidden neurons will be the input value times the multiplier before, which is determined by the selected codification.
 The "Training function" chooses the function used to update the weights of the network. For details see https://www.mathworks.com/help/nnet/ug/train-and-apply-multilayer-neural-networks.html
-
+"Use Parallel Computing" allows the use of multiple CPU cores if available. "Use GPU" allows for the use of the graphic card if available, however the training function will be set to Scaled Conjugate Gradient.
+"Data Division" specifies how the data will be split in percentage to be used in the algorithm. The data from 0% to the first input value will be used for training, the data from the first input to the second will be used for validation and the rest for testing.
 The "I50 Classes" subpanel allows for the conversion of the I50 values in the excel file into three custom classes which will then be fed into the network: the first class will be made from the values less than the value introduced in the first field and be noted by "0", the second class will be made from the values between the first and second values and be noted by "0.5" and the last will be made from the rest and be noted by "1".
 After creating the network , new windows will be opened containing plots with the regression analysis of the virus and antibody data.
 
-![](https://github.com/icghita/images/blob/master/feedforward_parameters.PNG)
+![](https://github.com/icghita/images/blob/master/feedforward_param.PNG)
+![](https://github.com/icghita/images/blob/master/feedforward_menu.PNG)
+![](https://github.com/icghita/images/blob/master/PLS_regression.PNG)
 
 ### c) "Commands and Output" panel / Analysis tools
 

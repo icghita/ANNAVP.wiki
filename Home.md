@@ -94,10 +94,16 @@ The last panel contains tools to be used on already trained networks in the mat 
 - on the left - the raw output value for feedforward networks; the neuron index for self organizing maps;
 - on the right - only for feedforward networks: the renormalized value for networks without classes (the input data is normalized when fed to the network and so is the output), the class for networks with classes.
 
-For feedforward networks the following commands can be also used: "Regression Plot"
-and the reggression plot for its original data for feedforward networks and the structure, cluster diagram and cluster contents table for self organizing maps.
-"Sensitivity Analysis" button can be used on feedforward networks to analyse the impact of each input neuron on the performance. It will set the first input neuron to 0 (if the networks uses codification A) or each of the six properties of the neuron to 0 (for codification B) and use the data in the fasta and excel files for the other inputs. The new performance gets substracted from the original performance and the difference is plotted for this neuron. The process is repeated for each of the network's inputs.
+![](https://github.com/icghita/images/blob/master/commands_output.PNG)
 
+For feedforward networks the following commands can be also used: "Regression Plot" shows the regression for the selected network using the original data used to train it.
+![](https://github.com/icghita/images/blob/master/data_regression.PNG)
+
+"Sensitivity Analysis" can be used on to analyse the impact of each input neuron on the performance. It will set the first input neuron to 0 (if the networks uses codification A) or each input of each of the input layers to 0 (for the other codifications) and use the data in the fasta and excel files for the other inputs. The new performance gets substracted from the original performance and the difference is plotted for this neuron. The process is repeated for each of the network's inputs.
 ![](https://github.com/icghita/images/blob/master/sensitivity_analysis.PNG)
 
-![](https://github.com/icghita/images/blob/master/output_values.PNG)
+For self organizing maps the following commands can be used: "Plot SOM Hits" shows the map diagram with the size of each neuron (how many inputs have been assigned to it). The neurons are numbered from bottom left to top right, going to the right.
+![](https://github.com/icghita/images/blob/master/som_hits_plot.PNG)
+
+"View Clusters" shows a table where each column represents a neuron, with the header being the neuron's index (as they are arranged in "Plot SOM Hits") and the contents of the column being virus strains assigned to that neuron. The neuron columns are sorted descending in order of number of strains assigned.
+![](https://github.com/icghita/images/blob/master/clusters_table.PNG)

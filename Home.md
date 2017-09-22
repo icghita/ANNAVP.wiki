@@ -41,10 +41,10 @@ First, go in the General Parameters panel. At the top of this panel there is the
 ![](https://github.com/icghita/images/blob/master/virus_details.PNG)
 
 At the bottom of the panel are the parameters relating to the neural network. The field "ANN Storage Filepath" is the path to the .mat file to store the neural networks. The field "Network Type" selects between "Feedforward Neural Network" and "Self Organizing Map". "Protein Codification" selects between codifications:
-a) "A (Numerical)" turns the letter based representation of the proteins in the fasta file into integer representation (1 to 25) and feed that to the neural network;
-b) "B (Raw Properties)" turns each aminoacid letter in the fasta into 6 numbers, representing the properties Volume, Bulkiness, Flexibility, Polarity, Aromacity, Charge, used in "Medicinal Protein Engineering" by Yury E. Khudyakov, Chapter 2, https://www.crcpress.com/Medicinal-Protein-Engineering/Khudyakov/p/book/9780849373688. This will create a much more complicated neural network than codification A, with 6 layers of inputs, one for each property, and will take more time to train; 
-c) "A-6 (Properties codification)" behaves the same as codification B, but instead of the values of properties it substitutes integers from 0 to 10 which approximate them; the network will have 6 layers of inputs;
-d) "A-9 (Properties codification)" codifies the six properties into 9 binary values, generating a network with 9 layers of inputs.
+- "A (Numerical)" turns the letter based representation of the proteins in the fasta file into integer representation (1 to 25) and feed that to the neural network;
+- "B (Raw Properties)" turns each aminoacid letter in the fasta into 6 numbers, representing the properties Volume, Bulkiness, Flexibility, Polarity, Aromacity, Charge, used in "Medicinal Protein Engineering" by Yury E. Khudyakov, Chapter 2, https://www.crcpress.com/Medicinal-Protein-Engineering/Khudyakov/p/book/9780849373688. This will create a much more complicated neural network than codification A, with 6 layers of inputs, one for each property, and will take more time to train; 
+- "A-6 (Properties codification)" behaves the same as codification B, but instead of the values of properties it substitutes integers from 0 to 10 which approximate them; the network will have 6 layers of inputs;
+- "A-9 (Properties codification)" codifies the six properties into 9 binary values, generating a network with 9 layers of inputs.
 When selecting a codification, a multiplier will appear next to the "No. of hidden neurons" field in the "Feedforward Neural Network Parameters" panel, indicating the number of input layers which will then be multiplied with the hidden neurons value, resulting in the actual total number of hidden neurons.
 The field "Name" gives a name to the network for easy recognition. Leaving it empty will default to the current date and time as the name.
 On the bottom left there is a list of numbers, each number being the index of a neural network in the .mat file. Selecting a number will display its details in the table to the right.
@@ -52,10 +52,10 @@ On the bottom left there is a list of numbers, each number being the index of a 
 ![](https://github.com/icghita/images/blob/master/neural_network_param.PNG)
 
 Next, go to to the Self Organizing Map Parameters panel. "Map Topology" chooses the way the neurons of the map are arranged: hexagonal, rectangular or random. "Neuron distance fcn." is the function used to calculate the distance between neurons; values it can take and references with details: 
-a) linkdist https://www.mathworks.com/help/nnet/ref/linkdist.html
-b) boxdist https://www.mathworks.com/help/nnet/ref/boxdist.html?s_tid=doc_ta
-c) mandist https://www.mathworks.com/help/nnet/ref/mandist.html
-d) dist (Euclidean Distance) https://www.mathworks.com/help/nnet/ref/dist.html
+- linkdist https://www.mathworks.com/help/nnet/ref/linkdist.html
+- boxdist https://www.mathworks.com/help/nnet/ref/boxdist.html?s_tid=doc_ta
+- mandist https://www.mathworks.com/help/nnet/ref/mandist.html
+- dist (Euclidean Distance) https://www.mathworks.com/help/nnet/ref/dist.html
 "Map Width" and "Map Height" are the width and height of the map counted in adjacent neurons. "No. of training steps" is the number of times the training algorithm is run (100 is a good starting value). "Initial neighborhood size" is the initial number of neighboring neurons each neuron has. This neighborhood means that when the weight of a neuron is changed, so are the weights of its neighbors. As the algorithm progresses, the neighborhood size shrinks.
 
 ![](https://github.com/icghita/images/blob/master/som_param.PNG)

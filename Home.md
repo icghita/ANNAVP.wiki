@@ -65,7 +65,7 @@ Afterwards, click "Create ANN" in the "Commands and Outputs" panel.
 
 New windows will open with relevant information: one with a diagram of the neurons and their clusters' sizes (how many entries are associated with each) and one with a table with each column containing the virus strains associated with a neuron, the neuron's index being the header of the column, sorted by cluster size. The newly created network has been saved in the mat file can be seen in the table. The table contains the network type, its input size (the length of the virus proteins it was trained on), its performance - only for feedforward networks (mean squared error, a lower value means better performance), its codification, the antibody used to train it, its classes values (if available) and the I50 limits (the minimum and maximum values of the I50 values used to train the network), the last 3 are only for feedforward networks.
  
-![](https://github.com/icghita/images/blob/master/network_details.PNG)
+![](https://github.com/icghita/images/blob/master/table_details.PNG)
 
 ### b) "Feedforward Neural Network Parameters" panel / Creating a Feedforward Neural Network
 

@@ -8,18 +8,19 @@
 
 ## 1. Overview
 
-This software is based on the paper http://www.mdpi.com/1422-0067/17/10/1710 and the UI draws upon http://www.pnas.org/content/110/26/10598. It intends to use artificial neural networks to predict the efficiency of antibodies on different strains of viruses by analyzing the structure of their envelope protein.
+This software uses artificial neural networks to predict the efficiency of antibodies against different strains of viruses by analyzing the structure of their envelope proteins.
 
 ## 2. What does this software do?
 
 Artificial neural networks are statistical methods of creating relationships between established patterns and then using those relationships to predict new patterns. This software uses two types of neural networks: feedforward neural networks and self organizing maps. 
 A feedforward neural network, also called a supervised network, requires two sets of data: an input dataset and a target dataset, with each entry of the input dataset having a corresponding target entry. After the feedforward neural network has been trained, it can receive a new entry and it will generate an output based on the relationships established prior between the input and target sets. 
-A self organizing map requires only an input dataset and it will associate each entry with one of the "neurons" within it based on common features within the data, some neurons containing more entries while others containing less. After it has been trained it can accept a new input entry and it will generate the number of the neuron with which the entry has been associated. 
+A self organizing map requires only an input dataset and it will cluster the data by associating each entry with one of the neurons within it based on common features within the data, some neurons containing more entries while others containing less. After it has been trained it can accept a new input entry to which it will assign a neuron, indicating the data cluster into which the entry fits. 
+Execute this software through Matlab's Guide environment or compile it into an executable.
 
 ## 3. Input and output files
 
-The input file is a .fasta file and is used for both feedforward neural networks and self organizing maps. This file should store the envelope proteins of the virus strains that are analyzed. Fasta files store proteins by name and a char string which encodes the constituent aminoacids of the protein. Due to the nature of neural networks, the lengths of the entries in the Fasta files must be the same, otherwise, the length of the first entry will be taken as default and all other entries with different lengths will be ignored.
-The target file is an excel (.csv) file and is used only for feedforward neural networks. This file should store values pertaining to the efficiency of antibodies against each virus strain, which is typically the I50 value (half maximal inhibitory concentration). The software will search by name strains of viruses in both the .fasta and the .csv file and, when a match is found, associate them with eachother for analysis. The first column should contain the names of virus strains. These names should be the same as those in the .fasta files, otherwise correspondence between the two sets of entries will not be established and such entries will be ignored. Further columns should consist in a header with the antibody name and the I50 values for each virus strain underneath. Any number of antibody columns is allowed.
+The input file is a .FASSTA file and is used for both feedforward neural networks and self organizing maps. This file should store the envelope proteins of the virus strains that are analyzed. Fasta files store proteins by name and a char string which encodes the constituent aminoacids of the protein. Due to the nature of neural networks, the lengths of the entries in the Fasta files must be the same, otherwise, the length of the first entry will be taken as default and all other entries with different lengths will be ignored.
+The target file is a .CSV file and is used only for feedforward neural networks. This file should store values pertaining to the efficiency of antibodies against each virus strain, which is typically the I50 value (half maximal inhibitory concentration). The software will search by name strains of viruses in both the .FASTA and the .CSV file and, when a match is found, associate them with eachother for analysis. The first column should contain the names of virus strains. These names should be the same as those in the .FASTA files, otherwise correspondence between the two sets of entries will not be established and such entries will be ignored. Further columns should consist in a header with the antibody name and the I50 values for each virus strain underneath. Any number of antibody columns is allowed.
 
 ![](https://github.com/icghita/images/blob/master/excel_file.PNG)
 
@@ -35,8 +36,7 @@ The UI has four sections: a "General Parameters" panel, which contains the requi
 
 ### a) General Parameters & Self Organizing Maps Parameters panels / Creating a Self Organizing Map
 
-To open the UI, type "guide" in Matlab to open Guide. In in, open AnnGen.fig; a non-interactable window will appear. To start the UI, press the "execute" green button at the middle-top of the window or press F5.
-Go to the General Parameters panel. At the top of this panel there is the "Viruses" subpanel in which data regarding to the virus strains input data goes. The first field is the file path of the fasta file containing the viruses and a browse button to search the file using explorer. After choosing a file, the list underneath will be populated with the virus strains' names. The second field is a filter for the virus list, which will filter the names containing the search string. After selecting an entry from the list, the "Details" button can be used to open a new window showing the protein sequence of the protein in single letter format, its length and the indexes of its glycosylation sites if the "Show Glycosylation Sites" checkbox is selected. The filtering is only for searching certain viruses to view them, the software will use the whole data in the fasta file.
+To load protein sequences go to the General Parameters panel. At the top of this panel there is the "Viruses" subpanel in which data regarding to the virus strains input data goes. The first field is the file path of the fasta file containing the viruses and a browse button to search the file using explorer. After choosing a file, the list underneath will be populated with the virus strains' names. The second field is a filter for the virus list, which will filter the names containing the search string. After selecting an entry from the list, the "Details" button can be used to open a new window showing the protein sequence of the protein in single letter format, its length and the indexes of its glycosylation sites if the "Show Glycosylation Sites" checkbox is selected. The filtering is only for searching certain viruses to view them, the software will use the whole data in the fasta file.
 
 ![](https://github.com/icghita/images/blob/master/panel_viruses.PNG)
 ![](https://github.com/icghita/images/blob/master/virus_details.PNG)
@@ -76,9 +76,9 @@ After filling the parameters in the first panel, the second panel must be also f
 ![](https://github.com/icghita/images/blob/master/antibody_details.PNG)
 ![](https://github.com/icghita/images/blob/master/cumulative_frequencies.PNG)
 
-The "No of ANN iterations" field accepts an integer which specifies how many times the neural network should be trained. Out of all the training attempts, the one with the best performance (which is the minimum mean square error) shall be saved in the storage file. The "No of hidden neurons" field represents for: 
-- codification A (Numerical) - the total number of neurons in the hidden layer; a higher number usually means better network performance;
-- the other codifications - the number of neurons in the hidden layer of each input layer; the total number of hidden neurons will be the input value times the multiplier before, which is determined by the selected codification.
+The "No. of ANN iterations" field accepts an integer which specifies how many times the neural network should be trained. Out of all the training attempts, the one with the best performance (which is the minimum mean square error) shall be saved in the storage file. The "No. of hidden neurons" field represents: 
+- for codification A (Numerical) - the total number of neurons in the hidden layer; a higher number usually means better network performance;
+- for other codifications - the number of neurons in the hidden layer of each input layer; the total number of hidden neurons will be the input value times the multiplier before, which is determined by the selected codification.
 The "Training function" chooses the function used to update the weights of the network. For details see https://www.mathworks.com/help/nnet/ug/train-and-apply-multilayer-neural-networks.html
 "Use Parallel Computing" allows the use of multiple CPU cores if available. "Use GPU" allows for the use of the graphic card if available, however the training function will be set to Scaled Conjugate Gradient.
 "Data Division" specifies how the data will be split in percentage to be used in the algorithm. The data from 0% to the first input value will be used for training, the data from the first input to the second will be used for validation and the rest for testing.
@@ -91,8 +91,8 @@ After creating the network , new windows will be opened containing plots with th
 
 ### c) "Commands and Output" panel / Analysis tools
 
-The last panel contains tools to be used on already trained networks in the mat file. "View ANN" shows the structure of the network. "Use ANN" uses the selected network with the selected virus strain as input (from the "Viruses" subpanel in "General Parameters" panel) and shows the output in the "Output" subpanel underneath. The length of the input virus strain protein must be the same as the input size of the network (which is the length of the protein data that was used to train it originally). The outputs will be: 
-- on the left - the raw output value for feedforward networks; the neuron index for self organizing maps;
+The last panel contains tools to be used on already trained networks in the mat file. "View ANN" shows the structure of the network. "Use ANN" uses the selected network with the selected virus strain as input (from the "Viruses" subpanel in "General Parameters" panel) and generates the output in the filepath specified above. The length of the input virus strain protein must be the same as the input size of the network (which is the length of the protein data that was used to train it originally). The output will be: 
+- for feedforward networks; the neuron index for self organizing maps;
 - on the right - only for feedforward networks: the renormalized value for networks without classes (the input data is normalized when fed to the network and so is the output), the class for networks with classes.
 
 ![](https://github.com/icghita/images/blob/master/commands_output.PNG)

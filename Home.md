@@ -104,6 +104,7 @@ For feedforward networks the following commands can be also used: "Regression Pl
 ![](https://github.com/icghita/images/blob/master/sensitivity_analysis.PNG)
 
 For self organizing maps the following commands can be used: "Plot SOM Hits" shows the map diagram with the size of each neuron (how many inputs have been assigned to it). The neurons are numbered from bottom left to top right, going to the right.
+
 ![](https://github.com/icghita/images/blob/master/som_hits_plot.PNG)
 
 "View Clusters" shows a table where each column represents a neuron, with the header being the neuron's index (as they are arranged in "Plot SOM Hits") and the contents of the column being virus strains assigned to that neuron. The neuron columns are sorted descending in order of number of strains assigned.
